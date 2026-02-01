@@ -1,0 +1,52 @@
+
+
+package calc;
+
+import java.util.*;
+
+public class Calculator {
+
+    public static void main(String[] args) {
+    	
+    	
+    	double result = 0;        
+        boolean valid = true;       
+        
+        Scanner scanner = new Scanner(System.in);  
+
+        System.out.print("Enter first number: ");
+        double a = scanner.nextDouble();
+
+        System.out.print("Enter an operator (+, -, *, /): ");
+        char opr = scanner.next().charAt(0);
+
+        System.out.print("Enter the second number : ");
+        double b = scanner.nextDouble();
+
+
+        switch(opr) {                        
+            case '+': result = a + b;      
+                break;                       
+            case '-': result = a - b;      
+                break;                       
+            case '*': result = a * b;      
+                break;                       
+            case '/':                        
+                if(b != 0) result = a / b; 
+                else {
+                    System.out.println("Error!");
+                    valid = false;
+                }
+                break;
+            default:                                       
+                System.out.println("Invalid operator!");   
+                valid = false;                             
+        } 
+
+        if(valid)
+            System.out.println("Result: " + result);
+
+        scanner.close();
+    }
+}
+
